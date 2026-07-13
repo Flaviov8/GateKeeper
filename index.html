@@ -895,7 +895,7 @@
         ========================================== -->
         <div id="tab-upgrade" class="card active">
             <div class="card-header">
-                <h2>🔄 <span class="highlight">Upgrade</span> de Máquina / Memória</h2>
+                <h2>🔄 <span class="highlight">Upgrade</span> de Máquina / Disco</h2>
                 <span class="card-subtitle">Gerencie os upgrades de hardware</span>
             </div>
 
@@ -910,8 +910,8 @@
                     <div class="label">Máquina</div>
                 </div>
                 <div class="stat-card">
-                    <div class="number" id="statsUpgradeMemoria">0</div>
-                    <div class="label">Memória</div>
+                    <div class="number" id="statsUpgradeDisco">0</div>
+                    <div class="label">Disco</div>
                 </div>
             </div>
 
@@ -920,7 +920,7 @@
                 <label>Tipo de Upgrade <span class="required">*</span></label>
                 <select id="upgradeType" onchange="toggleUpgradeForms()">
                     <option value="maquina">🖥️ Upgrade de Máquina</option>
-                    <option value="memoria">🧠 Upgrade de Memória</option>
+                    <option value="disco">💾 Upgrade de Disco</option>
                 </select>
             </div>
 
@@ -1001,19 +1001,20 @@
                 </div>
             </div>
 
-            <!-- FORM UPGRADE MEMÓRIA -->
-            <div id="formUpgradeMemoria" class="hidden">
+            <!-- FORM UPGRADE DISCO -->
+            <div id="formUpgradeDisco" class="hidden">
                 <div class="form-row">
                     <div class="form-group">
                         <label>Analista Responsável <span class="required">*</span></label>
-                        <input type="text" id="memAnalista" placeholder="Nome do analista">
+                        <input type="text" id="discoAnalista" placeholder="Nome do analista">
                     </div>
                     <div class="form-group">
                         <label>Motivo <span class="required">*</span></label>
-                        <select id="memMotivo">
+                        <select id="discoMotivo">
                             <option value="">Selecione...</option>
-                            <option value="insuficiente">Memória insuficiente</option>
-                            <option value="defeito">Defeito no módulo</option>
+                            <option value="capacidade">Capacidade insuficiente</option>
+                            <option value="defeito">Defeito no disco</option>
+                            <option value="velocidade">Baixa velocidade</option>
                             <option value="upgrade">Upgrade planejado</option>
                         </select>
                     </div>
@@ -1022,27 +1023,56 @@
                 <div class="form-row">
                     <div class="form-group">
                         <label>Nome do Profissional <span class="required">*</span></label>
-                        <input type="text" id="memProfissional" placeholder="Nome completo">
+                        <input type="text" id="discoProfissional" placeholder="Nome completo">
                     </div>
                     <div class="form-group">
                         <label>Número de Série do Equipamento <span class="required">*</span></label>
-                        <input type="text" id="memSerie" placeholder="Ex: SN-2024-001">
+                        <input type="text" id="discoSerie" placeholder="Ex: SN-2024-001">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Disco Atual <span class="required">*</span></label>
+                        <select id="discoAtual">
+                            <option value="">Selecione...</option>
+                            <option value="HD 500GB">HD 500GB</option>
+                            <option value="HD 1TB">HD 1TB</option>
+                            <option value="SSD 256GB">SSD 256GB</option>
+                            <option value="SSD 512GB">SSD 512GB</option>
+                            <option value="NVMe 256GB">NVMe 256GB</option>
+                            <option value="NVMe 512GB">NVMe 512GB</option>
+                            <option value="NVMe 1TB">NVMe 1TB</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Disco Novo <span class="required">*</span></label>
+                        <select id="discoNovo">
+                            <option value="">Selecione...</option>
+                            <option value="SSD 256GB">SSD 256GB</option>
+                            <option value="SSD 512GB">SSD 512GB</option>
+                            <option value="SSD 1TB">SSD 1TB</option>
+                            <option value="NVMe 256GB">NVMe 256GB</option>
+                            <option value="NVMe 512GB">NVMe 512GB</option>
+                            <option value="NVMe 1TB">NVMe 1TB</option>
+                            <option value="NVMe 2TB">NVMe 2TB</option>
+                        </select>
                     </div>
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
                         <label>Centro de Custo <span class="required">*</span></label>
-                        <input type="text" id="memCentroCusto" placeholder="Ex: CC-001">
+                        <input type="text" id="discoCentroCusto" placeholder="Ex: CC-001">
                     </div>
                     <div class="form-group">
                         <label>Evidência de Aprovação do Gestor <span class="required">*</span></label>
-                        <input type="file" id="memEvidencia" accept=".pdf,.png,.jpg,.jpeg">
+                        <input type="file" id="discoEvidencia" accept=".pdf,.png,.jpg,.jpeg">
                     </div>
                 </div>
 
-                <button class="btn btn-success" onclick="finalizarUpgradeMemoria()">
-                    ✅ Finalizar Upgrade de Memória
+                <button class="btn btn-success" onclick="finalizarUpgradeDisco()">
+                    ✅ Finalizar Upgrade de Disco
                 </button>
             </div>
 
@@ -1447,7 +1477,7 @@
         function toggleUpgradeForms() {
             const type = document.getElementById('upgradeType').value;
             document.getElementById('formUpgradeMaquina').classList.toggle('hidden', type !== 'maquina');
-            document.getElementById('formUpgradeMemoria').classList.toggle('hidden', type !== 'memoria');
+            document.getElementById('formUpgradeDisco').classList.toggle('hidden', type !== 'disco');
         }
 
         // ============================================
@@ -1512,44 +1542,50 @@
         }
 
         // ============================================
-        // UPGRADE MEMÓRIA
+        // UPGRADE DISCO
         // ============================================
-        function finalizarUpgradeMemoria() {
-            const analista = document.getElementById('memAnalista').value.trim();
-            const motivo = document.getElementById('memMotivo').value;
-            const profissional = document.getElementById('memProfissional').value.trim();
-            const serie = document.getElementById('memSerie').value.trim();
-            const centroCusto = document.getElementById('memCentroCusto').value.trim();
-            const evidencia = document.getElementById('memEvidencia').files[0];
+        function finalizarUpgradeDisco() {
+            const analista = document.getElementById('discoAnalista').value.trim();
+            const motivo = document.getElementById('discoMotivo').value;
+            const profissional = document.getElementById('discoProfissional').value.trim();
+            const serie = document.getElementById('discoSerie').value.trim();
+            const discoAtual = document.getElementById('discoAtual').value;
+            const discoNovo = document.getElementById('discoNovo').value;
+            const centroCusto = document.getElementById('discoCentroCusto').value.trim();
+            const evidencia = document.getElementById('discoEvidencia').files[0];
 
-            if (!analista || !motivo || !profissional || !serie || !centroCusto || !evidencia) {
+            if (!analista || !motivo || !profissional || !serie || !discoAtual || !discoNovo || !centroCusto || !evidencia) {
                 showFlash('upgradeFlash', '⚠️ Preencha todos os campos obrigatórios.', 'error');
                 return;
             }
 
             const upgrade = {
                 id: generateId(),
-                tipo: 'Memória',
+                tipo: 'Disco',
                 profissional: profissional,
                 serieAntiga: serie,
-                serieNova: '-',
+                serieNova: `${discoAtual} → ${discoNovo}`,
                 status: 'Concluído',
                 data: new Date().toISOString(),
                 analista,
                 motivo,
+                discoAtual,
+                discoNovo,
                 centroCusto,
                 evidencia: evidencia.name
             };
 
             Store.upgrades.push(upgrade);
             renderAll();
-            document.getElementById('memAnalista').value = '';
-            document.getElementById('memMotivo').value = '';
-            document.getElementById('memProfissional').value = '';
-            document.getElementById('memSerie').value = '';
-            document.getElementById('memCentroCusto').value = '';
-            document.getElementById('memEvidencia').value = '';
-            showFlash('upgradeFlash', '✅ Upgrade de memória finalizado!', 'success');
+            document.getElementById('discoAnalista').value = '';
+            document.getElementById('discoMotivo').value = '';
+            document.getElementById('discoProfissional').value = '';
+            document.getElementById('discoSerie').value = '';
+            document.getElementById('discoAtual').value = '';
+            document.getElementById('discoNovo').value = '';
+            document.getElementById('discoCentroCusto').value = '';
+            document.getElementById('discoEvidencia').value = '';
+            showFlash('upgradeFlash', '✅ Upgrade de disco finalizado!', 'success');
         }
 
         // ============================================
@@ -2105,7 +2141,7 @@
             document.getElementById('statsUpgradeTotal').textContent = Store.upgrades.length;
             document.getElementById('statsUpgradeMaquina').textContent = Store.upgrades.filter(u => u.tipo === 'Máquina')
                 .length;
-            document.getElementById('statsUpgradeMemoria').textContent = Store.upgrades.filter(u => u.tipo === 'Memória')
+            document.getElementById('statsUpgradeDisco').textContent = Store.upgrades.filter(u => u.tipo === 'Disco')
                 .length;
 
             document.getElementById('statsEquipTotal').textContent = Store.equipamentos.length;
@@ -2186,6 +2222,22 @@
                 data: new Date(Date.now() - 86400000 * 5).toISOString(),
                 notaSaida: 'nota_saida.pdf',
                 notaEntrada: 'nota_entrada.pdf'
+            });
+
+            Store.upgrades.push({
+                id: generateId(),
+                tipo: 'Disco',
+                profissional: 'Pedro Santos',
+                serieAntiga: 'SN-2024-008',
+                serieNova: 'SSD 512GB → NVMe 1TB',
+                status: 'Concluído',
+                data: new Date(Date.now() - 86400000 * 2).toISOString(),
+                analista: 'Mariana Lima',
+                motivo: 'capacidade',
+                discoAtual: 'SSD 512GB',
+                discoNovo: 'NVMe 1TB',
+                centroCusto: 'CC-003',
+                evidencia: 'aprovacao_disco.pdf'
             });
 
             Store.projetos.push({
