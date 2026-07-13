@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V8.TECH Gatekeeper - Sistema de Gestão</title>
+    <style>
+        /* ============================================
+           RESET & BASE - CORES V8.TECH
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e1a;
+            color: #e0e6f0;
+            min-height: 100vh;
+        }
+
+        /* ============================================
+           CORES PRINCIPAIS V8.TECH
+           ============================================ */
+        :root {
+            --v8-primary: #00d4ff;
+            --v8-primary-dark: #0099cc;
+            --v8-secondary: #7c3aed;
+            --v8-secondary-dark: #5b21b6;
+            --v8-bg-dark: #0a0e1a;
+            --v8-bg-card: #111827;
+            --v8-bg-card-hover: #1a2332;
+            --v8-text-primary: #e0e6f0;
+            --v8-text-secondary: #94a3b8;
+            --v8-text-muted: #64748b;
+            --v8-border: #1e2a3a;
+            --v8-success: #10b981;
+            --v8-warning: #f59e0b;
+            --v8-danger: #ef4444;
+            --v8-info: #3b82f6;
+            --v8-gradient: linear-gradient(135deg, #00d4ff 0%, #7c3aed 100%);
+            --v8-gradient-hover: linear-gradient(135deg, #0099cc 0%, #5b21b6 100%);
+        }
+
+        /* ============================================
+           SCROLLBAR
+           ============================================ */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--v8-bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--v8-primary);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--v8-primary-dark);
+        }
+
+        /* ============================================
+           HEADER
+           ============================================ */
+        .header {
+            background: var(--v8-gradient);
+            padding: 0.8rem 2rem;
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .header-logo .logo-icon {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .header-logo .logo-icon span {
+            color: #00d4ff;
+        }
+
+        .header-logo .logo-sub {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+
+        .header-badge {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+            color: white;
+        }
+
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        .nav {
+            background: var(--v8-bg-card);
+            padding: 0 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            display: flex;
+            gap: 0.3rem;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--v8-border);
+            position: sticky;
+            top: 70px;
+            z-index: 99;
+        }
+
+        .nav-btn {
+            padding: 0.8rem 1.2rem;
+            border: none;
+            background: transparent;
+            color: var(--v8-text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-radius: 0;
+        }
+
+        .nav-btn:hover {
+            color: var(--v8-primary);
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        .nav-btn.active {
+            color: var(--v8-primary);
+            border-bottom-color: var(--v8-primary);
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        .nav-btn .count {
+            background: var(--v8-primary);
+            color: var(--v8-bg-dark);
+            border-radius: 50%;
+            padding: 0.05rem 0.5rem;
+            font-size: 0.65rem;
+            font-weight: 700;
+        }
+
+        /* ============================================
+           CONTAINER
+           ============================================ */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* ============================================
+           CARDS
+           ============================================ */
+        .card {
+            background: var(--v8-bg-card);
+            border-radius: 12px;
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+            display: none;
+            animation: fadeIn 0.4s ease;
+            border: 1px solid var(--v8-border);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .card.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .card h2 {
+            color: var(--v8-text-primary);
+            font-weight: 600;
+            font-size: 1.3rem;
+        }
+
+        .card h2 .highlight {
+            color: var(--v8-primary);
+        }
+
+        .card h3 {
+            color: var(--v8-text-secondary);
+            margin: 1.5rem 0 1rem;
+            font-weight: 500;
+            font-size: 1rem;
+            border-bottom: 1px solid var(--v8-border);
+            padding-bottom: 0.5rem;
+        }
+
+        .card-subtitle {
+            color: var(--v8-text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* ============================================
+           FORMS
+           ============================================ */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+            color: var(--v8-text-secondary);
+            font-size: 0.85rem;
+        }
+
+        label .required {
+            color: var(--v8-danger);
+            margin-left: 2px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 2px solid var(--v8-border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            background: var(--v8-bg-dark);
+            color: var(--v8-text-primary);
+            font-family: inherit;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--v8-primary);
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: var(--v8-text-muted);
+        }
+
+        input:disabled,
+        input[readonly] {
+            background: #1a2332;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        input[type="file"] {
+            padding: 0.5rem;
+            border: 2px dashed var(--v8-border);
+            background: var(--v8-bg-dark);
+            cursor: pointer;
+        }
+
+        input[type="file"]:hover {
+            border-color: var(--v8-primary);
+        }
+
+        select option {
+            background: var(--v8-bg-dark);
+            color: var(--v8-text-primary);
+        }
+
+        /* Checkbox groups */
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.3rem 0;
+        }
+
+        .checkbox-group label {
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+            cursor: pointer;
+            padding: 0.3rem 0.8rem;
+            background: var(--v8-bg-dark);
+            border-radius: 6px;
+            transition: all 0.2s;
+            border: 1px solid var(--v8-border);
+            color: var(--v8-text-secondary);
+        }
+
+        .checkbox-group label:hover {
+            background: rgba(0, 212, 255, 0.05);
+            border-color: var(--v8-primary);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            accent-color: var(--v8-primary);
+        }
+
+        /* ============================================
+           BUTTONS
+           ============================================ */
+        .btn {
+            padding: 0.7rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: var(--v8-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--v8-gradient-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-success {
+            background: var(--v8-success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-danger {
+            background: var(--v8-danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-warning {
+            background: var(--v8-warning);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #d97706;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--v8-border);
+            color: var(--v8-text-secondary);
+        }
+
+        .btn-secondary:hover {
+            background: #2a3a4a;
+            color: var(--v8-text-primary);
+        }
+
+        .btn-sm {
+            padding: 0.25rem 0.7rem;
+            font-size: 0.75rem;
+            border-radius: 6px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* ============================================
+           BADGES
+           ============================================ */
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--v8-success);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .badge-warning {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--v8-warning);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .badge-info {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--v8-info);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .badge-danger {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--v8-danger);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .badge-secondary {
+            background: rgba(148, 163, 184, 0.15);
+            color: var(--v8-text-secondary);
+            border: 1px solid var(--v8-border);
+        }
+
+        .badge-primary {
+            background: rgba(0, 212, 255, 0.15);
+            color: var(--v8-primary);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        /* ============================================
+           TABLES
+           ============================================ */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--v8-border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        th {
+            background: var(--v8-bg-dark);
+            padding: 0.7rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--v8-text-secondary);
+            border-bottom: 2px solid var(--v8-border);
+            white-space: nowrap;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 0.7rem 1rem;
+            border-bottom: 1px solid var(--v8-border);
+            vertical-align: middle;
+            color: var(--v8-text-primary);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: var(--v8-bg-card-hover);
+        }
+
+        .table-empty {
+            text-align: center;
+            color: var(--v8-text-muted);
+            padding: 2rem !important;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 0.3rem;
+            flex-wrap: wrap;
+        }
+
+        /* ============================================
+           WIZARD STEPS
+           ============================================ */
+        .wizard-step {
+            background: var(--v8-bg-dark);
+            border-radius: 8px;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--v8-primary);
+        }
+
+        .wizard-step .step-number {
+            display: inline-block;
+            background: var(--v8-gradient);
+            color: white;
+            border-radius: 50%;
+            width: 26px;
+            height: 26px;
+            text-align: center;
+            line-height: 26px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+        }
+
+        .wizard-step .step-complete {
+            background: var(--v8-success);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ============================================
+           FLASH MESSAGES
+           ============================================ */
+        .flash {
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: none;
+            font-weight: 500;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .flash-success {
+            display: block;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--v8-success);
+            border-left: 4px solid var(--v8-success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .flash-error {
+            display: block;
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--v8-danger);
+            border-left: 4px solid var(--v8-danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .flash-info {
+            display: block;
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--v8-info);
+            border-left: 4px solid var(--v8-info);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        /* ============================================
+           STATS CARDS - V8.TECH STYLE
+           ============================================ */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--v8-bg-dark);
+            padding: 1.2rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--v8-border);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: var(--v8-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.05);
+        }
+
+        .stat-card .number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--v8-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-card .label {
+            font-size: 0.75rem;
+            color: var(--v8-text-muted);
+            margin-top: 0.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ============================================
+           MODAL
+           ============================================ */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--v8-bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 95%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.3s ease;
+            border: 1px solid var(--v8-border);
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h3 {
+            font-size: 1.2rem;
+            color: var(--v8-text-primary);
+        }
+
+        .modal-header h3 .highlight {
+            color: var(--v8-primary);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--v8-text-muted);
+            transition: color 0.3s;
+            padding: 0 0.5rem;
+        }
+
+        .modal-close:hover {
+            color: var(--v8-text-primary);
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 600px) {
+            .header {
+                padding: 0.5rem 1rem;
+            }
+            .header-logo .logo-icon {
+                font-size: 1.2rem;
+            }
+            .header-badge {
+                font-size: 0.6rem;
+                padding: 0.2rem 0.6rem;
+            }
+            .nav {
+                padding: 0 0.3rem;
+                top: 60px;
+            }
+            .nav-btn {
+                padding: 0.5rem 0.6rem;
+                font-size: 0.7rem;
+            }
+            .card {
+                padding: 1rem;
+            }
+            .container {
+                padding: 0.8rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.5rem;
+            }
+            .stat-card .number {
+                font-size: 1.3rem;
+            }
+            .modal {
+                padding: 1.2rem;
+            }
+        }
+
+        /* ============================================
+           V8.TECH SPECIAL EFFECTS
+           ============================================ */
+        .glow-text {
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.1);
+        }
+
+        .border-glow {
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.05);
+        }
+
+        .v8-divider {
+            height: 1px;
+            background: var(--v8-gradient);
+            margin: 1.5rem 0;
+            opacity: 0.3;
+        }
+
+        /* Scrollbar do modal */
+        .modal::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .modal::-webkit-scrollbar-track {
+            background: var(--v8-bg-dark);
+        }
+
+        .modal::-webkit-scrollbar-thumb {
+            background: var(--v8-primary);
+            border-radius: 2px;
+        }
+
+        /* Campo de upload com estilo V8 */
+        .upload-area {
+            border: 2px dashed var(--v8-border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            color: var(--v8-text-muted);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .upload-area:hover {
+            border-color: var(--v8-primary);
+            background: rgba(0, 212, 255, 0.02);
+        }
+
+        .upload-area .icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+    HEADER - V8.TECH STYLE
+    ========================================== -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-logo">
+                <span class="logo-icon">V8.<span>TECH</span></span>
+                <span class="logo-sub">GATEKEEPER</span>
+            </div>
+            <span class="header-badge">⚡ Dashboard v2.0</span>
+        </div>
+    </header>
+
+    <!-- ==========================================
+    NAVIGATION
+    ========================================== -->
+    <nav class="nav" id="mainNav">
+        <button class="nav-btn active" data-tab="upgrade">
+            🔄 Upgrade
+            <span class="count" id="countUpgrade">0</span>
+        </button>
+        <button class="nav-btn" data-tab="usuarios">
+            👥 Usuários
+            <span class="count" id="countUsuarios">0</span>
+        </button>
+        <button class="nav-btn" data-tab="equipamentos">
+            💻 Equipamentos
+            <span class="count" id="countEquipamentos">0</span>
+        </button>
+        <button class="nav-btn" data-tab="projetos">
+            📊 Projetos
+            <span class="count" id="countProjetos">0</span>
+        </button>
+    </nav>
+
+    <!-- ==========================================
+    MAIN CONTAINER
+    ========================================== -->
+    <div class="container">
+
+        <!-- ==========================================
+        TAB: UPGRADE
+        ========================================== -->
+        <div id="tab-upgrade" class="card active">
+            <div class="card-header">
+                <h2>🔄 <span class="highlight">Upgrade</span> de Máquina / Memória</h2>
+                <span class="card-subtitle">Gerencie os upgrades de hardware</span>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number" id="statsUpgradeTotal">0</div>
+                    <div class="label">Total de Upgrades</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="statsUpgradeMaquina">0</div>
+                    <div class="label">Máquina</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="statsUpgradeMemoria">0</div>
+                    <div class="label">Memória</div>
+                </div>
+            </div>
+
+            <!-- Tipo de Upgrade -->
+            <div class="form-group">
+                <label>Tipo de Upgrade <span class="required">*</span></label>
+                <select id="upgradeType" onchange="toggleUpgradeForms()">
+                    <option value="maquina">🖥️ Upgrade de Máquina</option>
+                    <option value="memoria">🧠 Upgrade de Memória</option>
+                </select>
+            </div>
+
+            <div id="upgradeFlash" class="flash"></div>
+
+            <!-- FORM UPGRADE MÁQUINA -->
+            <div id="formUpgradeMaquina">
+                <div class="wizard-step">
+                    <span class="step-number">1</span>
+                    <strong style="color: var(--v8-text-primary);">Fase 1 - Saída do Equipamento</strong>
+                    <span class="badge badge-info" style="margin-left:0.8rem;">Preencha os dados do equipamento antigo</span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Número de Série (Antiga) <span class="required">*</span></label>
+                        <input type="text" id="maqSerieAntiga" placeholder="Ex: SN-2024-001">
+                    </div>
+                    <div class="form-group">
+                        <label>Nome do Profissional <span class="required">*</span></label>
+                        <input type="text" id="maqProfissional" placeholder="Nome completo">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Endereço <span class="required">*</span></label>
+                        <input type="text" id="maqEndereco" placeholder="Rua, número, bairro, cidade">
+                    </div>
+                    <div class="form-group">
+                        <label>Motivo <span class="required">*</span></label>
+                        <select id="maqMotivo">
+                            <option value="">Selecione...</option>
+                            <option value="defeito">Defeito técnico</option>
+                            <option value="lentidao">Lentidão</option>
+                            <option value="atualizacao">Atualização de hardware</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Nota de Saída <span class="required">*</span></label>
+                    <input type="file" id="maqNotaSaida" accept=".pdf,.png,.jpg,.jpeg">
+                </div>
+
+                <button class="btn btn-primary" onclick="cadastrarUpgradeMaquinaFase1()">
+                    📦 Cadastrar Informações
+                </button>
+
+                <!-- FASE 2 -->
+                <div id="fase2UpgradeMaquina" class="hidden" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--v8-border);">
+                    <div class="wizard-step" style="border-left-color: var(--v8-success);">
+                        <span class="step-number" style="background: var(--v8-success);">2</span>
+                        <strong style="color: var(--v8-text-primary);">Fase 2 - Entrada do Equipamento</strong>
+                        <span class="badge badge-success" style="margin-left:0.8rem;">Finalize com os dados do novo equipamento</span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Número de Série (Nova) <span class="required">*</span></label>
+                            <input type="text" id="maqSerieNova" placeholder="Ex: SN-2024-002">
+                        </div>
+                        <div class="form-group">
+                            <label>Nome do Profissional</label>
+                            <input type="text" id="maqProfissionalFase2" readonly style="background: #1a2332;">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nota de Entrada (Locadora) <span class="required">*</span></label>
+                        <input type="file" id="maqNotaEntrada" accept=".pdf,.png,.jpg,.jpeg">
+                    </div>
+
+                    <button class="btn btn-success" onclick="finalizarUpgradeMaquina()">
+                        ✅ Finalizar Processo
+                    </button>
+                </div>
+            </div>
+
+            <!-- FORM UPGRADE MEMÓRIA -->
+            <div id="formUpgradeMemoria" class="hidden">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Analista Responsável <span class="required">*</span></label>
+                        <input type="text" id="memAnalista" placeholder="Nome do analista">
+                    </div>
+                    <div class="form-group">
+                        <label>Motivo <span class="required">*</span></label>
+                        <select id="memMotivo">
+                            <option value="">Selecione...</option>
+                            <option value="insuficiente">Memória insuficiente</option>
+                            <option value="defeito">Defeito no módulo</option>
+                            <option value="upgrade">Upgrade planejado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nome do Profissional <span class="required">*</span></label>
+                        <input type="text" id="memProfissional" placeholder="Nome completo">
+                    </div>
+                    <div class="form-group">
+                        <label>Número de Série do Equipamento <span class="required">*</span></label>
+                        <input type="text" id="memSerie" placeholder="Ex: SN-2024-001">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Centro de Custo <span class="required">*</span></label>
+                        <input type="text" id="memCentroCusto" placeholder="Ex: CC-001">
+                    </div>
+                    <div class="form-group">
+                        <label>Evidência de Aprovação do Gestor <span class="required">*</span></label>
+                        <input type="file" id="memEvidencia" accept=".pdf,.png,.jpg,.jpeg">
+                    </div>
+                </div>
+
+                <button class="btn btn-success" onclick="finalizarUpgradeMemoria()">
+                    ✅ Finalizar Upgrade de Memória
+                </button>
+            </div>
+
+            <!-- Tabela de Upgrades -->
+            <div style="margin-top: 2.5rem;">
+                <h3>📋 Histórico de Upgrades</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Profissional</th>
+                                <th>Série Antiga</th>
+                                <th>Série Nova</th>
+                                <th>Status</th>
+                                <th>Data</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="upgradeTableBody">
+                            <tr>
+                                <td colspan="7" class="table-empty">Nenhum upgrade registrado</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+        TAB: USUÁRIOS
+        ========================================== -->
+        <div id="tab-usuarios" class="card">
+            <div class="card-header">
+                <h2>👥 <span class="highlight">Criação</span> de Usuários</h2>
+                <span class="card-subtitle">Provisionamento M365, Azure, Intune e AD</span>
+            </div>
+
+            <div id="userFlash" class="flash"></div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Primeiro Nome <span class="required">*</span></label>
+                    <input type="text" id="userFirstName" placeholder="João">
+                </div>
+                <div class="form-group">
+                    <label>Último Sobrenome <span class="required">*</span></label>
+                    <input type="text" id="userLastName" placeholder="Silva">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Fluxo de Criação <span class="required">*</span></label>
+                <select id="userFlow">
+                    <option value="m365">☁️ Microsoft 365 / Azure / Intune</option>
+                    <option value="ad">🏢 Active Directory (AD)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Grupos Padrão</label>
+                <div class="checkbox-group" id="groupCheckboxes">
+                    <label><input type="checkbox" value="Colaboradores" checked> Colaboradores</label>
+                    <label><input type="checkbox" value="SSPR" checked> SSPR</label>
+                    <label><input type="checkbox" value="Intranet V8" checked> Intranet V8</label>
+                    <label><input type="checkbox" value="Comunicados Internos" checked> Comunicados Internos</label>
+                    <label><input type="checkbox" value="Intune_Apps" checked> Intune_Apps</label>
+                    <label><input type="checkbox" value="v8_intune" checked> v8_intune</label>
+                    <label><input type="checkbox" value="V8HUsers" checked> V8HUsers</label>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="criarUsuario()">
+                👤 Criar Usuário
+            </button>
+
+            <div style="margin-top: 2rem;">
+                <h3>📋 Usuários Criados</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Email</th>
+                                <th>Fluxo</th>
+                                <th>Grupos</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTableBody">
+                            <tr>
+                                <td colspan="6" class="table-empty">Nenhum usuário criado</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+        TAB: EQUIPAMENTOS
+        ========================================== -->
+        <div id="tab-equipamentos" class="card">
+            <div class="card-header">
+                <h2>💻 <span class="highlight">Gestão</span> de Equipamentos</h2>
+                <span class="card-subtitle">Cadastro e gerenciamento de ativos</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number" id="statsEquipTotal">0</div>
+                    <div class="label">Total</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="statsEquipDisponivel">0</div>
+                    <div class="label">Disponíveis</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="statsEquipAlocado">0</div>
+                    <div class="label">Alocados</div>
+                </div>
+            </div>
+
+            <div id="equipFlash" class="flash"></div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Máquina <span class="required">*</span></label>
+                    <input type="text" id="eqMaquina" placeholder="Ex: Notebook Dell XPS">
+                </div>
+                <div class="form-group">
+                    <label>Modelo <span class="required">*</span></label>
+                    <input type="text" id="eqModelo" placeholder="Ex: XPS 15">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Número de Série <span class="required">*</span></label>
+                    <input type="text" id="eqSerie" placeholder="Ex: SN-2024-001">
+                </div>
+                <div class="form-group">
+                    <label>Memória RAM <span class="required">*</span></label>
+                    <select id="eqRam">
+                        <option value="">Selecione...</option>
+                        <option value="4GB">4GB</option>
+                        <option value="8GB">8GB</option>
+                        <option value="16GB">16GB</option>
+                        <option value="32GB">32GB</option>
+                        <option value="64GB">64GB</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>SSD <span class="required">*</span></label>
+                    <select id="eqSsd">
+                        <option value="">Selecione...</option>
+                        <option value="128GB">128GB</option>
+                        <option value="256GB">256GB</option>
+                        <option value="512GB">512GB</option>
+                        <option value="1TB">1TB</option>
+                        <option value="2TB">2TB</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Status <span class="required">*</span></label>
+                    <select id="eqStatus">
+                        <option value="disponivel">🟢 Disponível</option>
+                        <option value="alocado">🟡 Alocado</option>
+                        <option value="em_manutencao">🔵 Em Manutenção</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Nota Fiscal</label>
+                <input type="file" id="eqNotaFiscal" accept=".pdf,.png,.jpg,.jpeg">
+            </div>
+
+            <button class="btn btn-primary" onclick="cadastrarEquipamento()">
+                💾 Cadastrar Equipamento
+            </button>
+
+            <div style="margin-top: 2rem;">
+                <h3>📋 Equipamentos Cadastrados</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Máquina</th>
+                                <th>Modelo</th>
+                                <th>Série</th>
+                                <th>RAM</th>
+                                <th>SSD</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="equipTableBody">
+                            <tr>
+                                <td colspan="7" class="table-empty">Nenhum equipamento cadastrado</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+        TAB: PROJETOS
+        ========================================== -->
+        <div id="tab-projetos" class="card">
+            <div class="card-header">
+                <h2>📊 <span class="highlight">Gestão</span> de Projetos</h2>
+                <span class="card-subtitle">Alocação de profissionais e equipamentos</span>
+            </div>
+
+            <div id="projetoFlash" class="flash"></div>
+
+            <div class="form-group">
+                <label>Nome do Projeto <span class="required">*</span></label>
+                <input type="text" id="projNome" placeholder="Ex: Migração de Infraestrutura">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Profissional Alocado <span class="required">*</span></label>
+                    <input type="text" id="projProfissional" placeholder="Nome do profissional">
+                </div>
+                <div class="form-group">
+                    <label>Número de Série do Equipamento <span class="required">*</span></label>
+                    <input type="text" id="projSerie" placeholder="Ex: SN-2024-001">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Data de Início <span class="required">*</span></label>
+                    <input type="date" id="projDataInicio">
+                </div>
+                <div class="form-group">
+                    <label>Data de Término</label>
+                    <input type="date" id="projDataFim">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Descrição do Projeto</label>
+                <textarea id="projDescricao" placeholder="Descreva os objetivos e escopo do projeto..." rows="3"></textarea>
+            </div>
+
+            <button class="btn btn-primary" onclick="cadastrarProjeto()">
+                📌 Cadastrar Projeto
+            </button>
+
+            <div style="margin-top: 2rem;">
+                <h3>📋 Projetos Cadastrados</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Projeto</th>
+                                <th>Profissional</th>
+                                <th>Equipamento</th>
+                                <th>Início</th>
+                                <th>Término</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projetoTableBody">
+                            <tr>
+                                <td colspan="7" class="table-empty">Nenhum projeto cadastrado</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==========================================
+    MODAL DE EDIÇÃO
+    ========================================== -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>✏️ <span class="highlight">Editar</span> Registro</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modalContent">
+                <!-- Conteúdo dinâmico -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+    JAVASCRIPT
+    ========================================== -->
+    <script>
+        // ============================================
+        // DATA STORE
+        // ============================================
+        const Store = {
+            upgrades: [],
+            usuarios: [],
+            equipamentos: [],
+            projetos: [],
+            _upgradeTemp: null,
+            _editId: null,
+            _editType: null
+        };
+
+        // ============================================
+        // UTILITY FUNCTIONS
+        // ============================================
+        function showFlash(elementId, message, type = 'success') {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            el.textContent = message;
+            el.className = `flash flash-${type}`;
+            el.style.display = 'block';
+            clearTimeout(el._timeout);
+            el._timeout = setTimeout(() => {
+                el.style.display = 'none';
+            }, 5000);
+        }
+
+        function formatDate(date) {
+            if (!date) return '-';
+            const d = new Date(date);
+            return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        }
+
+        function formatDateTime(date) {
+            if (!date) return '-';
+            const d = new Date(date);
+            return d.toLocaleDateString('pt-BR', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function generateId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
+        }
+
+        function getStatusBadge(status) {
+            const map = {
+                'disponivel': '<span class="badge badge-success">🟢 Disponível</span>',
+                'alocado': '<span class="badge badge-warning">🟡 Alocado</span>',
+                'em_manutencao': '<span class="badge badge-info">🔵 Em Manutenção</span>',
+                'Concluído': '<span class="badge badge-success">✅ Concluído</span>',
+                'Em andamento': '<span class="badge badge-warning">🔄 Em andamento</span>',
+                'Ativo': '<span class="badge badge-success">✅ Ativo</span>',
+                'Inativo': '<span class="badge badge-danger">❌ Inativo</span>'
+            };
+            return map[status] || `<span class="badge badge-secondary">${status}</span>`;
+        }
+
+        // ============================================
+        // NAVIGATION
+        // ============================================
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const tabName = this.dataset.tab;
+                document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+                document.getElementById(`tab-${tabName}`).classList.add('active');
+            });
+        });
+
+        // ============================================
+        // MODAL
+        // ============================================
+        function openModal(title, content) {
+            document.querySelector('#modalContent').innerHTML = content;
+            document.getElementById('editModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('editModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('editModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // ============================================
+        // UPGRADE TOGGLE
+        // ============================================
+        function toggleUpgradeForms() {
+            const type = document.getElementById('upgradeType').value;
+            document.getElementById('formUpgradeMaquina').classList.toggle('hidden', type !== 'maquina');
+            document.getElementById('formUpgradeMemoria').classList.toggle('hidden', type !== 'memoria');
+        }
+
+        // ============================================
+        // UPGRADE MÁQUINA
+        // ============================================
+        function cadastrarUpgradeMaquinaFase1() {
+            const serieAntiga = document.getElementById('maqSerieAntiga').value.trim();
+            const profissional = document.getElementById('maqProfissional').value.trim();
+            const endereco = document.getElementById('maqEndereco').value.trim();
+            const motivo = document.getElementById('maqMotivo').value;
+            const notaSaida = document.getElementById('maqNotaSaida').files[0];
+
+            if (!serieAntiga || !profissional || !endereco || !motivo || !notaSaida) {
+                showFlash('upgradeFlash', '⚠️ Preencha todos os campos obrigatórios.', 'error');
+                return;
+            }
+
+            Store._upgradeTemp = { serieAntiga, profissional, endereco, motivo, notaSaida: notaSaida.name };
+            document.getElementById('maqProfissionalFase2').value = profissional;
+            document.getElementById('fase2UpgradeMaquina').classList.remove('hidden');
+            showFlash('upgradeFlash', '✅ Fase 1 concluída! Preencha a Fase 2.', 'success');
+        }
+
+        function finalizarUpgradeMaquina() {
+            const serieNova = document.getElementById('maqSerieNova').value.trim();
+            const notaEntrada = document.getElementById('maqNotaEntrada').files[0];
+            const temp = Store._upgradeTemp;
+
+            if (!serieNova || !notaEntrada || !temp) {
+                showFlash('upgradeFlash', '⚠️ Preencha todos os campos e anexe a nota de entrada.', 'error');
+                return;
+            }
+
+            const upgrade = {
+                id: generateId(),
+                tipo: 'Máquina',
+                profissional: temp.profissional,
+                serieAntiga: temp.serieAntiga,
+                serieNova: serieNova,
+                status: 'Concluído',
+                data: new Date().toISOString(),
+                notaSaida: temp.notaSaida,
+                notaEntrada: notaEntrada.name
+            };
+
+            Store.upgrades.push(upgrade);
+            renderAll();
+            resetUpgradeMaquina();
+            showFlash('upgradeFlash', '✅ Upgrade de máquina finalizado!', 'success');
+        }
+
+        function resetUpgradeMaquina() {
+            document.getElementById('fase2UpgradeMaquina').classList.add('hidden');
+            document.getElementById('maqSerieAntiga').value = '';
+            document.getElementById('maqProfissional').value = '';
+            document.getElementById('maqEndereco').value = '';
+            document.getElementById('maqMotivo').value = '';
+            document.getElementById('maqNotaSaida').value = '';
+            document.getElementById('maqSerieNova').value = '';
+            document.getElementById('maqNotaEntrada').value = '';
+            Store._upgradeTemp = null;
+        }
+
+        // ============================================
+        // UPGRADE MEMÓRIA
+        // ============================================
+        function finalizarUpgradeMemoria() {
+            const analista = document.getElementById('memAnalista').value.trim();
+            const motivo = document.getElementById('memMotivo').value;
+            const profissional = document.getElementById('memProfissional').value.trim();
+            const serie = document.getElementById('memSerie').value.trim();
+            const centroCusto = document.getElementById('memCentroCusto').value.trim();
+            const evidencia = document.getElementById('memEvidencia').files[0];
+
+            if (!analista || !motivo || !profissional || !serie || !centroCusto || !evidencia) {
+                showFlash('upgradeFlash', '⚠️ Preencha todos os campos obrigatórios.', 'error');
+                return;
+            }
+
+            const upgrade = {
+                id: generateId(),
+                tipo: 'Memória',
+                profissional: profissional,
+                serieAntiga: serie,
+                serieNova: '-',
+                status: 'Concluído',
+                data: new Date().toISOString(),
+                analista,
+                motivo,
+                centroCusto,
+                evidencia: evidencia.name
+            };
+
+            Store.upgrades.push(upgrade);
+            renderAll();
+            document.getElementById('memAnalista').value = '';
+            document.getElementById('memMotivo').value = '';
+            document.getElementById('memProfissional').value = '';
+            document.getElementById('memSerie').value = '';
+            document.getElementById('memCentroCusto').value = '';
+            document.getElementById('memEvidencia').value = '';
+            showFlash('upgradeFlash', '✅ Upgrade de memória finalizado!', 'success');
+        }
+
+        // ============================================
+        // USUÁRIOS
+        // ============================================
+        function criarUsuario() {
+            const firstName = document.getElementById('userFirstName').value.trim();
+            const lastName = document.getElementById('userLastName').value.trim();
+            const flow = document.getElementById('userFlow').value;
+
+            if (!firstName || !lastName) {
+                showFlash('userFlash', '⚠️ Preencha o nome e sobrenome.', 'error');
+                return;
+            }
+
+            const fullName = `${firstName} ${lastName}`;
+            const email = `${firstName.toLowerCase()}.${lastName.toLowerCase()}@v8.tech`;
+            const grupos = [];
+            document.querySelectorAll('#groupCheckboxes input[type="checkbox"]:checked').forEach(cb => {
+                grupos.push(cb.value);
+            });
+
+            const usuario = {
+                id: generateId(),
+                nome: fullName,
+                email: email,
+                fluxo: flow === 'm365' ? 'M365/Azure/Intune' : 'Active Directory',
+                grupos: grupos.join(', ') || 'Nenhum',
+                status: 'Ativo',
+                data: new Date().toISOString()
+            };
+
+            Store.usuarios.push(usuario);
+            renderAll();
+            document.getElementById('userFirstName').value = '';
+            document.getElementById('userLastName').value = '';
+            showFlash('userFlash', `✅ Usuário ${fullName} criado!`, 'success');
+        }
+
+        // ============================================
+        // EQUIPAMENTOS
+        // ============================================
+        function cadastrarEquipamento() {
+            const maquina = document.getElementById('eqMaquina').value.trim();
+            const modelo = document.getElementById('eqModelo').value.trim();
+            const serie = document.getElementById('eqSerie').value.trim();
+            const ram = document.getElementById('eqRam').value;
+            const ssd = document.getElementById('eqSsd').value;
+            const status = document.getElementById('eqStatus').value;
+            const notaFiscal = document.getElementById('eqNotaFiscal').files[0];
+
+            if (!maquina || !modelo || !serie || !ram || !ssd) {
+                showFlash('equipFlash', '⚠️ Preencha todos os campos obrigatórios.', 'error');
+                return;
+            }
+
+            if (Store.equipamentos.some(e => e.serie === serie)) {
+                showFlash('equipFlash', '⚠️ Número de série já cadastrado.', 'error');
+                return;
+            }
+
+            const equipamento = {
+                id: generateId(),
+                maquina,
+                modelo,
+                serie,
+                ram,
+                ssd,
+                status,
+                notaFiscal: notaFiscal ? notaFiscal.name : 'Não anexada',
+                data: new Date().toISOString()
+            };
+
+            Store.equipamentos.push(equipamento);
+            renderAll();
+            document.getElementById('eqMaquina').value = '';
+            document.getElementById('eqModelo').value = '';
+            document.getElementById('eqSerie').value = '';
+            document.getElementById('eqRam').value = '';
+            document.getElementById('eqSsd').value = '';
+            document.getElementById('eqStatus').value = 'disponivel';
+            document.getElementById('eqNotaFiscal').value = '';
+            showFlash('equipFlash', '✅ Equipamento cadastrado!', 'success');
+        }
+
+        // ============================================
+        // PROJETOS
+        // ============================================
+        function cadastrarProjeto() {
+            const nome = document.getElementById('projNome').value.trim();
+            const profissional = document.getElementById('projProfissional').value.trim();
+            const serie = document.getElementById('projSerie').value.trim();
+            const dataInicio = document.getElementById('projDataInicio').value;
+            const dataFim = document.getElementById('projDataFim').value;
+            const descricao = document.getElementById('projDescricao').value.trim();
+
+            if (!nome || !profissional || !serie || !dataInicio) {
+                showFlash('projetoFlash', '⚠️ Preencha todos os campos obrigatórios.', 'error');
+                return;
+            }
+
+            if (!Store.equipamentos.some(e => e.serie === serie)) {
+                showFlash('projetoFlash', '⚠️ Equipamento não encontrado.', 'error');
+                return;
+            }
+
+            const projeto = {
+                id: generateId(),
+                nome,
+                profissional,
+                serie,
+                dataInicio,
+                dataFim: dataFim || null,
+                descricao: descricao || 'Sem descrição',
+                status: dataFim ? 'Concluído' : 'Em andamento',
+                data: new Date().toISOString()
+            };
+
+            Store.projetos.push(projeto);
+            renderAll();
+            document.getElementById('projNome').value = '';
+            document.getElementById('projProfissional').value = '';
+            document.getElementById('projSerie').value = '';
+            document.getElementById('projDataInicio').value = '';
+            document.getElementById('projDataFim').value = '';
+            document.getElementById('projDescricao').value = '';
+            showFlash('projetoFlash', '✅ Projeto cadastrado!', 'success');
+        }
+
+        // ============================================
+        // FUNÇÕES DE EXCLUIR
+        // ============================================
+        function excluirUpgrade(id) {
+            if (!confirm('Tem certeza que deseja excluir este upgrade?')) return;
+            Store.upgrades = Store.upgrades.filter(u => u.id !== id);
+            renderAll();
+            showFlash('upgradeFlash', '🗑️ Upgrade excluído com sucesso!', 'info');
+        }
+
+        function excluirUsuario(id) {
+            if (!confirm('Tem certeza que deseja excluir este usuário?')) return;
+            Store.usuarios = Store.usuarios.filter(u => u.id !== id);
+            renderAll();
+            showFlash('userFlash', '🗑️ Usuário excluído com sucesso!', 'info');
+        }
+
+        function excluirEquipamento(id) {
+            if (!confirm('Tem certeza que deseja excluir este equipamento?')) return;
+            Store.equipamentos = Store.equipamentos.filter(e => e.id !== id);
+            renderAll();
+            showFlash('equipFlash', '🗑️ Equipamento excluído com sucesso!', 'info');
+        }
+
+        function excluirProjeto(id) {
+            if (!confirm('Tem certeza que deseja excluir este projeto?')) return;
+            Store.projetos = Store.projetos.filter(p => p.id !== id);
+            renderAll();
+            showFlash('projetoFlash', '🗑️ Projeto excluído com sucesso!', 'info');
+        }
+
+        // ============================================
+        // FUNÇÕES DE EDITAR
+        // ============================================
+        function editarEquipamento(id) {
+            const item = Store.equipamentos.find(e => e.id === id);
+            if (!item) return;
+
+            const content = `
+                <div class="form-group">
+                    <label>Máquina <span class="required">*</span></label>
+                    <input type="text" id="editEqMaquina" value="${item.maquina}">
+                </div>
+                <div class="form-group">
+                    <label>Modelo <span class="required">*</span></label>
+                    <input type="text" id="editEqModelo" value="${item.modelo}">
+                </div>
+                <div class="form-group">
+                    <label>Número de Série <span class="required">*</span></label>
+                    <input type="text" id="editEqSerie" value="${item.serie}">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>RAM <span class="required">*</span></label>
+                        <select id="editEqRam">
+                            <option value="4GB" ${item.ram === '4GB' ? 'selected' : ''}>4GB</option>
+                            <option value="8GB" ${item.ram === '8GB' ? 'selected' : ''}>8GB</option>
+                            <option value="16GB" ${item.ram === '16GB' ? 'selected' : ''}>16GB</option>
+                            <option value="32GB" ${item.ram === '32GB' ? 'selected' : ''}>32GB</option>
+                            <option value="64GB" ${item.ram === '64GB' ? 'selected' : ''}>64GB</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>SSD <span class="required">*</span></label>
+                        <select id="editEqSsd">
+                            <option value="128GB" ${item.ssd === '128GB' ? 'selected' : ''}>128GB</option>
+                            <option value="256GB" ${item.ssd === '256GB' ? 'selected' : ''}>256GB</option>
+                            <option value="512GB" ${item.ssd === '512GB' ? 'selected' : ''}>512GB</option>
+                            <option value="1TB" ${item.ssd === '1TB' ? 'selected' : ''}>1TB</option>
+                            <option value="2TB" ${item.ssd === '2TB' ? 'selected' : ''}>2TB</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Status <span class="required">*</span></label>
+                    <select id="editEqStatus">
+                        <option value="disponivel" ${item.status === 'disponivel' ? 'selected' : ''}>🟢 Disponível</option>
+                        <option value="alocado" ${item.status === 'alocado' ? 'selected' : ''}>🟡 Alocado</option>
+                        <option value="em_manutencao" ${item.status === 'em_manutencao' ? 'selected' : ''}>🔵 Em Manutenção</option>
+                    </select>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-success" onclick="salvarEdicaoEquipamento('${id}')">💾 Salvar</button>
+                    <button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+                </div>
+            `;
+
+            openModal('✏️ Editar Equipamento', content);
+        }
+
+        function salvarEdicaoEquipamento(id) {
+            const item = Store.equipamentos.find(e => e.id === id);
+            if (!item) return;
+
+            const maquina = document.getElementById('editEqMaquina').value.trim();
+            const modelo = document.getElementById('editEqModelo').value.trim();
+            const serie = document.getElementById('editEqSerie').value.trim();
+            const ram = document.getElementById('editEqRam').value;
+            const ssd = document.getElementById('editEqSsd').value;
+            const status = document.getElementById('editEqStatus').value;
+
+            if (!maquina || !modelo || !serie || !ram || !ssd) {
+                alert('⚠️ Preencha todos os campos obrigatórios.');
+                return;
+            }
+
+            if (Store.equipamentos.some(e => e.serie === serie && e.id !== id)) {
+                alert('⚠️ Número de série já cadastrado por outro equipamento.');
+                return;
+            }
+
+            item.maquina = maquina;
+            item.modelo = modelo;
+            item.serie = serie;
+            item.ram = ram;
+            item.ssd = ssd;
+            item.status = status;
+
+            renderAll();
+            closeModal();
+            showFlash('equipFlash', '✅ Equipamento atualizado com sucesso!', 'success');
+        }
+
+        function editarUsuario(id) {
+            const item = Store.usuarios.find(u => u.id === id);
+            if (!item) return;
+
+            const [firstName, ...lastNameParts] = item.nome.split(' ');
+            const lastName = lastNameParts.join(' ');
+
+            const content = `
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Primeiro Nome <span class="required">*</span></label>
+                        <input type="text" id="editUserFirstName" value="${firstName}">
+                    </div>
+                    <div class="form-group">
+                        <label>Último Sobrenome <span class="required">*</span></label>
+                        <input type="text" id="editUserLastName" value="${lastName}">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Fluxo <span class="required">*</span></label>
+                    <select id="editUserFlow">
+                        <option value="m365" ${item.fluxo === 'M365/Azure/Intune' ? 'selected' : ''}>M365/Azure/Intune</option>
+                        <option value="ad" ${item.fluxo === 'Active Directory' ? 'selected' : ''}>Active Directory</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="editUserStatus">
+                        <option value="Ativo" ${item.status === 'Ativo' ? 'selected' : ''}>Ativo</option>
+                        <option value="Inativo" ${item.status === 'Inativo' ? 'selected' : ''}>Inativo</option>
+                    </select>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-success" onclick="salvarEdicaoUsuario('${id}')">💾 Salvar</button>
+                    <button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+                </div>
+            `;
+
+            openModal('✏️ Editar Usuário', content);
+        }
+
+        function salvarEdicaoUsuario(id) {
+            const item = Store.usuarios.find(u => u.id === id);
+            if (!item) return;
+
+            const firstName = document.getElementById('editUserFirstName').value.trim();
+            const lastName = document.getElementById('editUserLastName').value.trim();
+            const flow = document.getElementById('editUserFlow').value;
+            const status = document.getElementById('editUserStatus').value;
+
+            if (!firstName || !lastName) {
+                alert('⚠️ Preencha o nome e sobrenome.');
+                return;
+            }
+
+            item.nome = `${firstName} ${lastName}`;
+            item.email = `${firstName.toLowerCase()}.${lastName.toLowerCase()}@v8.tech`;
+            item.fluxo = flow === 'm365' ? 'M365/Azure/Intune' : 'Active Directory';
+            item.status = status;
+
+            renderAll();
+            closeModal();
+            showFlash('userFlash', '✅ Usuário atualizado com sucesso!', 'success');
+        }
+
+        function editarProjeto(id) {
+            const item = Store.projetos.find(p => p.id === id);
+            if (!item) return;
+
+            const content = `
+                <div class="form-group">
+                    <label>Nome do Projeto <span class="required">*</span></label>
+                    <input type="text" id="editProjNome" value="${item.nome}">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Profissional <span class="required">*</span></label>
+                        <input type="text" id="editProjProfissional" value="${item.profissional}">
+                    </div>
+                    <div class="form-group">
+                        <label>Equipamento (Série) <span class="required">*</span></label>
+                        <input type="text" id="editProjSerie" value="${item.serie}">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Data Início <span class="required">*</span></label>
+                        <input type="date" id="editProjDataInicio" value="${item.dataInicio ? new Date(item.dataInicio).toISOString().split('T')[0] : ''}">
+                    </div>
+                    <div class="form-group">
+                        <label>Data Término</label>
+                        <input type="date" id="editProjDataFim" value="${item.dataFim ? new Date(item.dataFim).toISOString().split('T')[0] : ''}">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="editProjStatus">
+                        <option value="Em andamento" ${item.status === 'Em andamento' ? 'selected' : ''}>Em andamento</option>
+                        <option value="Concluído" ${item.status === 'Concluído' ? 'selected' : ''}>Concluído</option>
+                    </select>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-success" onclick="salvarEdicaoProjeto('${id}')">💾 Salvar</button>
+                    <button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+                </div>
+            `;
+
+            openModal('✏️ Editar Projeto', content);
+        }
+
+        function salvarEdicaoProjeto(id) {
+            const item = Store.projetos.find(p => p.id === id);
+            if (!item) return;
+
+            const nome = document.getElementById('editProjNome').value.trim();
+            const profissional = document.getElementById('editProjProfissional').value.trim();
+            const serie = document.getElementById('editProjSerie').value.trim();
+            const dataInicio = document.getElementById('editProjDataInicio').value;
+            const dataFim = document.getElementById('editProjDataFim').value;
+            const status = document.getElementById('editProjStatus').value;
+
+            if (!nome || !profissional || !serie || !dataInicio) {
+                alert('⚠️ Preencha todos os campos obrigatórios.');
+                return;
+            }
+
+            if (!Store.equipamentos.some(e => e.serie === serie)) {
+                alert('⚠️ Equipamento não encontrado.');
+                return;
+            }
+
+            item.nome = nome;
+            item.profissional = profissional;
+            item.serie = serie;
+            item.dataInicio = dataInicio;
+            item.dataFim = dataFim || null;
+            item.status = status;
+
+            renderAll();
+            closeModal();
+            showFlash('projetoFlash', '✅ Projeto atualizado com sucesso!', 'success');
+        }
+
+        function editarUpgrade(id) {
+            const item = Store.upgrades.find(u => u.id === id);
+            if (!item) return;
+
+            const content = `
+                <div class="form-group">
+                    <label>Profissional <span class="required">*</span></label>
+                    <input type="text" id="editUpgProfissional" value="${item.profissional}">
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="editUpgStatus">
+                        <option value="Concluído" ${item.status === 'Concluído' ? 'selected' : ''}>Concluído</option>
+                        <option value="Pendente" ${item.status === 'Pendente' ? 'selected' : ''}>Pendente</option>
+                        <option value="Cancelado" ${item.status === 'Cancelado' ? 'selected' : ''}>Cancelado</option>
+                    </select>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-success" onclick="salvarEdicaoUpgrade('${id}')">💾 Salvar</button>
+                    <button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+                </div>
+            `;
+
+            openModal('✏️ Editar Upgrade', content);
+        }
+
+        function salvarEdicaoUpgrade(id) {
+            const item = Store.upgrades.find(u => u.id === id);
+            if (!item) return;
+
+            const profissional = document.getElementById('editUpgProfissional').value.trim();
+            const status = document.getElementById('editUpgStatus').value;
+
+            if (!profissional) {
+                alert('⚠️ Preencha o nome do profissional.');
+                return;
+            }
+
+            item.profissional = profissional;
+            item.status = status;
+
+            renderAll();
+            closeModal();
+            showFlash('upgradeFlash', '✅ Upgrade atualizado com sucesso!', 'success');
+        }
+
+        // ============================================
+        // RENDER FUNCTIONS
+        // ============================================
+        function renderUpgradeTable() {
+            const tbody = document.getElementById('upgradeTableBody');
+            if (Store.upgrades.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="table-empty">Nenhum upgrade registrado</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = Store.upgrades.map(u => `
+                <tr>
+                    <td><span class="badge badge-primary">${u.tipo}</span></td>
+                    <td><strong>${u.profissional}</strong></td>
+                    <td><code style="color: var(--v8-primary);">${u.serieAntiga}</code></td>
+                    <td><code style="color: var(--v8-success);">${u.serieNova}</code></td>
+                    <td>${getStatusBadge(u.status)}</td>
+                    <td style="color: var(--v8-text-muted); font-size: 0.75rem;">${formatDateTime(u.data)}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn btn-warning btn-sm" onclick="editarUpgrade('${u.id}')">✏️</button>
+                            <button class="btn btn-danger btn-sm" onclick="excluirUpgrade('${u.id}')">🗑️</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderUserTable() {
+            const tbody = document.getElementById('userTableBody');
+            if (Store.usuarios.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="table-empty">Nenhum usuário criado</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = Store.usuarios.map(u => `
+                <tr>
+                    <td><strong>${u.nome}</strong></td>
+                    <td style="color: var(--v8-primary);">${u.email}</td>
+                    <td><span class="badge badge-info">${u.fluxo}</span></td>
+                    <td style="font-size:0.75rem; color: var(--v8-text-muted);">${u.grupos}</td>
+                    <td>${getStatusBadge(u.status)}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn btn-warning btn-sm" onclick="editarUsuario('${u.id}')">✏️</button>
+                            <button class="btn btn-danger btn-sm" onclick="excluirUsuario('${u.id}')">🗑️</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderEquipTable() {
+            const tbody = document.getElementById('equipTableBody');
+            if (Store.equipamentos.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="table-empty">Nenhum equipamento cadastrado</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = Store.equipamentos.map(e => `
+                <tr>
+                    <td><strong>${e.maquina}</strong></td>
+                    <td>${e.modelo}</td>
+                    <td><code style="color: var(--v8-primary);">${e.serie}</code></td>
+                    <td>${e.ram}</td>
+                    <td>${e.ssd}</td>
+                    <td>${getStatusBadge(e.status)}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn btn-warning btn-sm" onclick="editarEquipamento('${e.id}')">✏️</button>
+                            <button class="btn btn-danger btn-sm" onclick="excluirEquipamento('${e.id}')">🗑️</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderProjetoTable() {
+            const tbody = document.getElementById('projetoTableBody');
+            if (Store.projetos.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="table-empty">Nenhum projeto cadastrado</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = Store.projetos.map(p => `
+                <tr>
+                    <td><strong>${p.nome}</strong></td>
+                    <td>${p.profissional}</td>
+                    <td><code style="color: var(--v8-primary);">${p.serie}</code></td>
+                    <td style="color: var(--v8-text-muted); font-size: 0.8rem;">${formatDate(p.dataInicio)}</td>
+                    <td style="color: var(--v8-text-muted); font-size: 0.8rem;">${p.dataFim ? formatDate(p.dataFim) : '-'}</td>
+                    <td>${getStatusBadge(p.status)}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn btn-warning btn-sm" onclick="editarProjeto('${p.id}')">✏️</button>
+                            <button class="btn btn-danger btn-sm" onclick="excluirProjeto('${p.id}')">🗑️</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // ============================================
+        // UPDATE COUNTERS & STATS
+        // ============================================
+        function updateCounters() {
+            document.getElementById('countUpgrade').textContent = Store.upgrades.length;
+            document.getElementById('countUsuarios').textContent = Store.usuarios.length;
+            document.getElementById('countEquipamentos').textContent = Store.equipamentos.length;
+            document.getElementById('countProjetos').textContent = Store.projetos.length;
+
+            document.getElementById('statsUpgradeTotal').textContent = Store.upgrades.length;
+            document.getElementById('statsUpgradeMaquina').textContent = Store.upgrades.filter(u => u.tipo === 'Máquina')
+                .length;
+            document.getElementById('statsUpgradeMemoria').textContent = Store.upgrades.filter(u => u.tipo === 'Memória')
+                .length;
+
+            document.getElementById('statsEquipTotal').textContent = Store.equipamentos.length;
+            document.getElementById('statsEquipDisponivel').textContent =
+                Store.equipamentos.filter(e => e.status === 'disponivel').length;
+            document.getElementById('statsEquipAlocado').textContent =
+                Store.equipamentos.filter(e => e.status === 'alocado').length;
+        }
+
+        // ============================================
+        // RENDER ALL
+        // ============================================
+        function renderAll() {
+            renderUpgradeTable();
+            renderUserTable();
+            renderEquipTable();
+            renderProjetoTable();
+            updateCounters();
+        }
+
+        // ============================================
+        // INIT - DEMO DATA
+        // ============================================
+        (function initDemoData() {
+            Store.equipamentos.push({
+                id: generateId(),
+                maquina: 'Dell XPS 15',
+                modelo: '9520',
+                serie: 'SN-DEMO-001',
+                ram: '16GB',
+                ssd: '512GB',
+                status: 'disponivel',
+                notaFiscal: 'NF-001.pdf',
+                data: new Date().toISOString()
+            });
+
+            Store.equipamentos.push({
+                id: generateId(),
+                maquina: 'Lenovo ThinkPad',
+                modelo: 'T14',
+                serie: 'SN-DEMO-002',
+                ram: '8GB',
+                ssd: '256GB',
+                status: 'alocado',
+                notaFiscal: 'NF-002.pdf',
+                data: new Date().toISOString()
+            });
+
+            Store.equipamentos.push({
+                id: generateId(),
+                maquina: 'Apple MacBook Pro',
+                modelo: 'M3 Pro',
+                serie: 'SN-DEMO-003',
+                ram: '32GB',
+                ssd: '1TB',
+                status: 'disponivel',
+                notaFiscal: 'NF-003.pdf',
+                data: new Date().toISOString()
+            });
+
+            Store.usuarios.push({
+                id: generateId(),
+                nome: 'Carlos Souza',
+                email: 'carlos.souza@v8.tech',
+                fluxo: 'M365/Azure/Intune',
+                grupos: 'Colaboradores, SSPR, Intranet V8',
+                status: 'Ativo',
+                data: new Date().toISOString()
+            });
+
+            Store.upgrades.push({
+                id: generateId(),
+                tipo: 'Máquina',
+                profissional: 'Ana Oliveira',
+                serieAntiga: 'SN-2023-045',
+                serieNova: 'SN-2024-012',
+                status: 'Concluído',
+                data: new Date(Date.now() - 86400000 * 5).toISOString(),
+                notaSaida: 'nota_saida.pdf',
+                notaEntrada: 'nota_entrada.pdf'
+            });
+
+            Store.projetos.push({
+                id: generateId(),
+                nome: 'Migração de Infraestrutura',
+                profissional: 'João Silva',
+                serie: 'SN-DEMO-001',
+                dataInicio: new Date(Date.now() - 86400000 * 10).toISOString(),
+                dataFim: null,
+                descricao: 'Migração dos servidores para a nuvem',
+                status: 'Em andamento',
+                data: new Date().toISOString()
+            });
+
+            renderAll();
+        })();
+
+        console.log('🚀 V8.TECH Gatekeeper - Sistema de Gestão');
+        console.log('📦 Store:', Store);
+    </script>
+</body>
+</html>
